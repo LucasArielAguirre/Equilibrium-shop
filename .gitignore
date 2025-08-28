@@ -6,3 +6,9 @@
 
 #.venv
 venv/ 
+ 
+#templates
+templates/
+
+#static
+static/

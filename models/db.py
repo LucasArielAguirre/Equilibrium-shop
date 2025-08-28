@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_BASE_URL = os.getenv("API_BASE_URL")
-# url = "https://proyectocursos-5d2fc-default-rtdb.firebaseio.com/usuarios.json"
 
 def get_json(clave):
     get_url = f"{API_BASE_URL}/{clave}.json"
