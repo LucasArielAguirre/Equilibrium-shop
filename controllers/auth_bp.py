@@ -1,5 +1,5 @@
 import os
-from flask import Flask,redirect,request,render_template,flash,url_for,session,Blueprint
+from flask import redirect,request,render_template,flash,url_for,session,Blueprint
 from models.authUser import *
 from dotenv import load_dotenv
 load_dotenv()
