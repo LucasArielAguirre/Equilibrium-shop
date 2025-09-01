@@ -1,7 +1,8 @@
 from models.db import *
 
-def agregar_products(img,marca,precio,talles,subClase,cantidad,genero):
+def agregar_products(img,nombre,marca,precio,talles,subClase,cantidad,genero):
     datos = {"img":img,
+                "nombre":nombre,
                  "marca":marca,
                  "precio":precio,
                  "talles":talles,
@@ -16,8 +17,9 @@ def borrar_products(id):
     respuesta = delete_json(f"productos/{id}")
     return respuesta
 
-def editar_Products(id,img,marca,subClase,precio,talles,cantidad,genero):
+def editar_Products(id,img,nombre,marca,subClase,precio,talles,cantidad,genero):
     datos = {"img":img,
+                 "nombre":nombre,
                  "marca":marca,
                  "precio":precio,
                  "talles":talles,

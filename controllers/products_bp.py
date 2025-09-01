@@ -30,6 +30,7 @@ def editarProductos(id):
     
     if request.method == "POST":
         img = request.form.get("img",)
+        nombre = request.form.get("nombre",)
         marca = request.form.get("marca",)
         precio = request.form.get("precio",)
         subClase = request.form.get("sub-clase",)
@@ -42,7 +43,7 @@ def editarProductos(id):
         return False    
     return render_template("")        
 
-@products_bp.route("/pedirProductos", methods=["POST"])
+@products_bp.route("/pedirProductos", methods=["GET"])
 def pedirProductos():
     datos = pedir_products()
     if datos == False:
