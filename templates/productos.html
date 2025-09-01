@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Equilibrium shop | Productos</title>
+
+</head>
+<body class="bg-white min-h-screen w-full flex">
+    <aside class="bg-aside-bg w-[20%] ml-[30px] h-[80%] p-6 flex flex-col fixed left-0 top-12 shadow-lg z-10 rounded-xl border border-border">
+        <h2 class="text-xl font-semibold mb-4">Marcas</h2>
+        <div id="categorias-container" class="space-y-2" onclick="handleCategoryClick(event)">
+           
+        </div>
+        <h2 class="text-sm font-semibold mb-4 mt-2">Subcategorías</h2>
+        <div id="subcategorias-container" class="space-y-2" onclick="handleSubcategoryClick(event)"></div>
+    
+        <h2 class="text-sm font-semibold mb-4 mt-2">Talle</h2>
+        <div id="talle-container" class="space-y-2" onclick="handleSizeClick(event)">
+
+        </div>
+         <h2 class="text-sm font-semibold mb-4 mt-2">Tipos</h2>
+        <div id="genero-container" class="space-y-2" onclick="handleGeneroClick(event)">
+
+        </div>
+    </aside>    
+
+     <main class="ml-[25%] w-[75%] p-6 flex flex-col mt-12 overflow-y-auto">
+        <h2 class="text-2xl text-center uppercase text-red-400 font-light elegant-title mb-4">Productos</h2>
+        <input id="buscador" type="text" placeholder="Buscar productos..." class="mb-4 px-3 py-2 rounded border border-red-600 font-light w-full bg-white text-black" oninput="handleSearch()" />
+        <div id="productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="paginacion" class="flex justify-center items-center mt-4 space-x-2"></div>
+    </main>
+
+   <script src="/static/js/productos.js"></script>
+</body>
+</html>

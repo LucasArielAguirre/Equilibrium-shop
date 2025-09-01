@@ -1,6 +1,6 @@
-from flask import Flask,render_template,redirect,request,blueprints
+from flask import Flask,render_template,redirect,request,Blueprint
 
-routes_bp = blueprints("routes",__name__)
+routes_bp = Blueprint("routes",__name__)
 
 @routes_bp.route("/homeAdmin")
 def homeAdmin():
@@ -17,7 +17,7 @@ def sobreNosotros():
 def productos():
     return render_template("productos.html")
 
-@routes_bp.route("/contactos/<id_user>", methods=["GET"])
+@routes_bp.route("/contactos", methods=["GET"])
 def contactos():
     return render_template("contactos.html")
 
