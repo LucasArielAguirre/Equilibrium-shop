@@ -1,8 +1,6 @@
-import os
 from flask import redirect,request,render_template,flash,url_for,session,Blueprint
 from models.authUser import *
-from dotenv import load_dotenv
-load_dotenv()
+
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -14,8 +12,7 @@ def login():
 
         if validarUsuario(email, password):
             return render_template("homeUser.html")
-        else: 
-            if email == os.getenv("EMAIL_ADMIN") and password == os.getenv("PASSWORD_ADMIN"):
+        elif validarAdmin(email, password):
                 return render_template("homeAdmin.html")
             
         return redirect(url_for("auth.login"))

@@ -1,10 +1,23 @@
 from flask import Flask,render_template,redirect,request,blueprints
-from models.db import *
 
 routes_bp = blueprints("routes",__name__)
 
+@routes_bp.route("/homeAdmin")
+def homeAdmin():
+    return render_template("homeAdmin.html")
+@routes_bp.route("/home", methods=["GET"])
+def home():
+    return render_template("homeUser.html")
 
-#crear las rutas de contactos, sombreNosotros, home, productos y perfil
-# crear un archivo en controllers de perfil y crear las rutas editar perfil, cerrar sesión...
-#la ruta contactos tiene que resivir el comentario y por la funcion post_json() cargarla a la base de datos
-#acordate que toda la logica va dentro de models
+@routes_bp.route("/sobreNosotros")
+def sobreNosotros():
+    return render_template("sobreNosotros.html")
+
+@routes_bp.route("/productos")
+def productos():
+    return render_template("productos.html")
+
+@routes_bp.route("/contactos/<id_user>", methods=["GET"])
+def contactos():
+    return render_template("contactos.html")
+
