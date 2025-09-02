@@ -21,7 +21,7 @@ def validarUsuario(email,password):
         if "email" in dato and dato["email"] == email and "contrasena" in dato and bcrypt.checkpw(password.encode(),dato["contrasena"].encode()) :
             session["usuario"] = {"id":key,
                                   "nombre":dato["nombre"],
-                                  "imagen":dato["img"]}          
+                                  "img":dato["img"]}          
             return True
     return False
 

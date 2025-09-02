@@ -1,4 +1,4 @@
-from flask import Flask,redirect,request,Blueprint, session,jsonify
+from flask import flash,url_for,redirect,request,Blueprint, session,jsonify
 from models.comentarios import *
 
 comentario_bp = Blueprint("comentarios",__name__)
@@ -6,13 +6,18 @@ comentario_bp = Blueprint("comentarios",__name__)
 @comentario_bp.route("/agregarComentario", methods=["POST"])
 def agregarComentario():
     if "usuario" not in session:
-        return redirect("/")
+        flash("debes iniciar sesión para acceder a esta pagina")
+        return redirect(url_for("auth.login"))
     
     if request.method == "POST":
         usuario = session.get("usuario")
         comentario = request.form.get("comentario")
         respuesta = agregar_comentario(comentario,usuario["id"],usuario["nombre"])
-        return respuesta
+        if respuesta:
+            return redirect(url_for("routes.contactos"))    
+        else:
+            flash("el comentario no se pudo agregar")
+            return redirect(url_for("routes.contactos"))
 
 @comentario_bp.route("/eliminarComentario/<id_comentario>")
 def eliminarComentario(id_comentario):
@@ -28,8 +33,17 @@ def obtenerComentarios():
 
 @comentario_bp.route("/editarComentario/<id_comentario>", methods=["POST"])
 def editarComentario(id_comentario):
+    if "usuario" not in session:
+        flash("debes iniciar sesión para acceder a esta pagina")
+        return redirect(url_for("auth.login"))
+    
     if request.method == "POST":
         usuario = session.get("usuario")
         comentario = request.form.get("comentario")
         respuesta = editar_comentario(id_comentario,comentario,usuario["id"],usuario["nombre"])
-        return respuesta
+        if respuesta:
+            flash("comentario editado correctamente")
+            return redirect(url_for("routes.contactos"))
+        else:
+            flash("el comentario no se pudo editar")
+            return redirect(url_for("routes.contactos"))
