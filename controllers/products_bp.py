@@ -46,15 +46,13 @@ def editarProductos(id):
         
         if resultado == True:
             flash("Producto editado correctamente")
-            print("hola")
             return redirect(url_for("routes.homeAdmin"))
-            print("hola")
+            
         else:
             flash("No se pudo editar el producto")
-            print("hola desde el else")
             return redirect(url_for("routes.homeAdmin"))  
     datos = ver_products(id)  
-    return render_template("editarProducto.html", producto=datos)        
+    return render_template("editarProducto.html", producto=datos, id=id)        
 
 @products_bp.route("/pedirProductos", methods=["GET"])
 def pedirProductos():

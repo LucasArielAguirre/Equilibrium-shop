@@ -5,3 +5,4 @@
   --font-inter: "Inter", sans-serif;
 }
 
+.path {clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 90% 75%, 89% 97%, 65% 76%, 0% 75%);}
