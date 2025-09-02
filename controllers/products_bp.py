@@ -66,7 +66,7 @@ def borrarProductos(id):
         respuesta = borrar_products(id)
         return respuesta
     
-@products_bp.route("/producto/<id>", methods=["GET"])
+@products_bp.route("/productos/<id>", methods=["GET"])
 def Producto(id):
     if "admin" not in session and "usuario" not in session:
         flash("No tienes permiso para acceder a esta pagina")

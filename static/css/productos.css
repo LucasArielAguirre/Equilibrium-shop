@@ -1,0 +1,20 @@
+.filter-span {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db; /* Tailwind border-gray-300 */
+  border-radius: 0.375rem; /* Tailwind rounded-lg */
+  background-color: #ffffff; /* Fondo blanco por defecto */
+  color: #374151; /* Tailwind text-gray-700 */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-span:hover {
+  background-color: #d1d5db; /* Tailwind hover:bg-gray-300 */
+  color: #000000; /* Tailwind hover:text-black */
+}
+
+.filter-span.active {
+  background-color: #1f2937; /* Tailwind bg-gray-800 */
+  color: #ffffff; /* Tailwind text-white */
+}
