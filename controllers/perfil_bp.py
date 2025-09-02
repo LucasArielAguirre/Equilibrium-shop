@@ -35,3 +35,14 @@ def datosUser():
 def cerrar_sesion():
     session.clear()
     return redirect(url_for("auth.login")) 
+
+@perfil_bp.route("/perfil", methods=["GET", "POST"])
+def perfil():
+    if "usuario" not in session:
+        flash("debes iniciar sesión para acceder a esta pagina")
+        return redirect(url_for("auth.login"))
+    datos = obtener_datos_usuario()
+    if not datos: 
+        flash("No se pudieron obtener los datos del usuario")
+        return redirect(url_for("auth.login"))
+    return render_template("perfil.html", usuario=datos)

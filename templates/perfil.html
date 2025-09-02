@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Perfil | Equilibrium Shop</title>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 bg-white shadow">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-bold text-2xl">Equilibrium Shop</div>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="/" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Inicio</a></li>
+                <li><a href="/hombre" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Hombre</a></li>
+                <li><a href="/mujer" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Mujer</a></li>
+                <li><a href="/ninos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Niños</a></li>
+                <li><a href="/accesorios" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Accesorios</a></li>
+            </ul>
+            <div class="flex space-x-4">
+                <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="search"></i></button>
+                <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="shopping-cart"></i></button>
+                <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="user"></i></button>
+            </div>
+            <script>
+                feather.replace()
+            </script>
+        </nav>
+    </header>
+
+    <main class="mt-auto bg-white shadow-md rounded-lg p-6 w-11/12 max-w-4xl mx-auto h-full items-center">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+            <img src="{{ usuario.img }}" alt="Foto de perfil" class="w-40 h-40 rounded-full shadow-md object-cover">
+            
+            <div class="flex flex-col items-center md:items-start">
+                <h2 class="text-3xl font-bold mb-2">{{ usuario.nombre }}</h2>
+                <p class="text-gray-600 text-lg mb-4">{{ usuario.email }}</p>
+                <a href="{{ url_for('perfil.editarPerfil') }}" class="px-6 py-2 bg-blue-500 text-white rounded-full font-semibold hover:bg-blue-600 transition">
+                    Editar Perfil
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-black text-white py-10 bottom-0 w-full mt-auto flex">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="font-bold mb-3">Equilibrium Shop</h3>
+                <p class="text-gray-400">Moda para todos, con estilo y comodidad.</p>
+            </div>
+            <div>
+                <h3 class="font-bold mb-3">Enlaces</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="/politicas" class="hover:text-white">Políticas de devolución</a></li>
+                    <li><a href="/contacto" class="hover:text-white">Contacto</a></li>
+                    <li><a href="/nosotros" class="hover:text-white">Sobre nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold mb-3">Síguenos</h3>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
