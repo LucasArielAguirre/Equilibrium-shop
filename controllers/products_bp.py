@@ -42,13 +42,16 @@ def editarProductos(id):
         talles = request.form.get("talles",)
         cantidad = request.form.get("cantidad",)
         genero = request.form.get("genero",)
-        resultado = editar_Products(id,img,marca,precio,talles,subClase,cantidad,genero)
+        resultado = editar_Products(id, img, nombre, marca, subClase, precio, talles, cantidad, genero)
         
         if resultado == True:
             flash("Producto editado correctamente")
+            print("hola")
             return redirect(url_for("routes.homeAdmin"))
+            print("hola")
         else:
             flash("No se pudo editar el producto")
+            print("hola desde el else")
             return redirect(url_for("routes.homeAdmin"))  
     datos = ver_products(id)  
     return render_template("editarProducto.html", producto=datos)        

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Agregar Producto | Equilibrium Shop</title>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <header class="sticky top-0 z-50 bg-white shadow">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold">Equilibrium Shop - Admin</h1>
+            <a href="/homeAdmin" class="px-4 py-2 bg-gray-200 text-black rounded-full font-semibold hover:bg-gray-300 transition">← Volver</a>
+        </nav>
+    </header>
+
+    <main class="mt-10 bg-white shadow-md rounded-lg p-6 w-11/12 max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold mb-6 text-center">Agregar Producto</h2>
+        <form method="POST" action="/agregarProducto" class="flex flex-col gap-4">
+            <div>
+                <label for="img" class="block text-gray-700 font-medium">Imagen</label>
+                <input type="text" id="img" name="img" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="nombre" class="block text-gray-700 font-medium">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="marca" class="block text-gray-700 font-medium">Marca</label>
+                <input type="text" id="marca" name="marca" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="precio" class="block text-gray-700 font-medium">Precio</label>
+                <input type="number" id="precio" name="precio" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="sub-clase" class="block text-gray-700 font-medium">Subcategoría</label>
+                <input type="text" id="sub-clase" name="sub-clase" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="talles" class="block text-gray-700 font-medium">Talles</label>
+                <input type="text" id="talles" name="talles" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="cantidad" class="block text-gray-700 font-medium">Cantidad</label>
+                <input type="number" id="cantidad" name="cantidad" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <div>
+                <label for="genero" class="block text-gray-700 font-medium">Género</label>
+                <input type="text" id="genero" name="genero" class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            <button type="submit" class="bg-green-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-600 transition">
+                Agregar Producto
+            </button>
+        </form>
+    </main>
+</body>
+</html>
