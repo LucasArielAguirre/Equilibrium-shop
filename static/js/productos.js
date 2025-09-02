@@ -2,190 +2,181 @@ let allProducts = [];
 let currentPage = 1;
 let productosFiltrados = [];
 const productosPorPagina = 9;
+
 let selectedMarca = null;
 let selectedSubcategoria = null;
+let selectedTalle = null;
+let selectedGenero = null;
 let searchQuery = "";
-
-function safeField(obj, ...keys) {
-  for (const k of keys) {
-    if (obj && Object.prototype.hasOwnProperty.call(obj, k)) return obj[k];
-  }
-  return undefined;
-}
 
 async function loadProductos() {
   try {
-    const res = await fetch('/pedirProductos');
-    if (!res.ok) {
-      console.error('Fetch /pedirProductos failed:', res.status, res.statusText);
-      return loadFromStatic();
-    }
-    const ct = res.headers.get('content-type') || '';
-    if (!ct.includes('application/json')) {
-      console.error('Expected JSON but got:', ct);
-      const txt = await res.text();
-      console.error(txt.slice(0, 1000));
-      return loadFromStatic();
-    }
+    const res = await fetch("/pedirProductos");
+    if (!res.ok) throw new Error("Error al cargar productos");
     const data = await res.json();
-    const productos = Array.isArray(data) ? data : (Array.isArray(data.productos) ? data.productos : []);
-    allProducts = productos || [];
-    populateFiltersAndRender(allProducts);
+    // Convertir las claves del objeto en una propiedad `id` dentro de cada producto
+    allProducts = Object.entries(data.productos).map(([key, product]) => ({ id: key, ...product }));
+    productosFiltrados = allProducts;
+    renderFilters();
+    renderProducts();
   } catch (err) {
-    console.error('Error loading productos:', err);
-    return loadFromStatic();
+    console.error("Error al cargar productos:", err);
   }
 }
 
-async function loadFromStatic() {
-  try {
-    const res = await fetch('/static/data/productos.json');
-    if (!res.ok) return;
-    const data = await res.json();
-    const productos = Array.isArray(data) ? data : (Array.isArray(data.productos) ? data.productos : []);
-    allProducts = productos || [];
-    populateFiltersAndRender(allProducts);
-  } catch (err) {
-    console.error('Error loading static productos:', err);
+function renderProducts() {
+  const productosDiv = document.getElementById("productos");
+  productosDiv.innerHTML = "";
+
+  const start = (currentPage - 1) * productosPorPagina;
+  const end = start + productosPorPagina;
+  const productsToShow = productosFiltrados.slice(start, end);
+
+  if (productsToShow.length === 0) {
+    productosDiv.innerHTML = "<p>No se encontraron productos.</p>";
+    return;
   }
-}
 
-function populateFiltersAndRender(productos) {
-  const principal = document.getElementById("categorias-container");
-  const subcategorias = document.getElementById("subcategorias-container");
-  if (principal) principal.innerHTML = "";
-  if (subcategorias) subcategorias.innerHTML = "";
+  productsToShow.forEach(product => {
+    const card = document.createElement("div");
+    card.className =
+      "rounded-lg p-4 flex flex-col items-start mb-4 cursor-pointer bg-white border-border transition-all border hover:shadow-lg h-100";
 
-  const marcas = [...new Set(productos.map(p => safeField(p, 'marca', 'Marca')).filter(Boolean))];
-  const subcategory = [...new Set(productos.map(p => safeField(p, 'subcategoria', 'sub-clase', 'sub_clase')).filter(Boolean))];
+    const nombre = product.nombre;
+    const img = product.img || "https://via.placeholder.com/150x150?text=Sin+Imagen";
+    const marca = product.marca;
+    const subcat = product["sub-clase"];
+    const precio = product.precio;
+    const talle = product.talles;
+    const genero = product.genero;
 
-  marcas.forEach(marca=>{
-    const span = document.createElement("span");
-    span.className = "flex flex-wrap w-auto p-2 text-gray-700 border rounded hover:bg-gray-200 cursor-pointer";
-    span.textContent = marca;
-    principal && principal.appendChild(span);
-  });
-
-  subcategory.forEach(subcat=>{
-    const span = document.createElement("span");
-    span.className = "text-primary border p-2 rounded hover:bg-black-200 hover:bg-white cursor-pointer";
-    span.textContent = subcat;
-    subcategorias && subcategorias.appendChild(span);
-  });
-
-  renderProducts(productos);
-}
-
-function renderProducts(productos){
-    productosFiltrados = productos || [];
-    const productosDiv = document.getElementById("productos");
-    if (!productosDiv) return;
-    productosDiv.innerHTML = "";
-    if (!productos || productos.length === 0){
-        productosDiv.innerHTML = "<p>No se encontraron productos.</p>";
-        renderPaginacion(0);
-        return;
-    }
-
-    const start = (currentPage - 1) * productosPorPagina;
-    const end = start + productosPorPagina;
-    const productosPagina = productos.slice(start, end);
-    productosPagina.forEach(producto => {
-        const card = document.createElement("div");
-        card.className ="rounded-lg p-4 flex flex-col items-start mb-4 cursor-pointer bg-white border-border hover:scale-105 transition-all border  hover:shadow-lg h-90";
-        const nombre = safeField(producto, 'nombre') || "";
-        const img = safeField(producto, 'img') || safeField(producto, 'imagen') || "https://via.placeholder.com/150x150?text=Sin+Imagen";
-        const marca = safeField(producto, 'marca') || "";
-        const subcat = safeField(producto, 'subcategoria', 'sub-clase', 'sub_clase') || "";
-        const precio = safeField(producto, 'precio') ?? "";
-        // toma id del producto desde la key o id
-        const productId = safeField(producto, 'key', 'id') || "";
-        const href = productId ? `/producto/${encodeURIComponent(productId)}` : '/producto';
-
-        card.innerHTML = ` 
+    card.innerHTML = `
       <img src='${img}' alt='${nombre}' class='w-full h-55 object-cover rounded mb-2 text-black'/>
       <span class='text-lg font-light mb-2 text-black text-xl'>${nombre}</span>
-      <div class='flex gap-2 mb-2'>
+      <div class='flex gap-2 mb-2 flex-wrap'>
         <span class='px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-light'>#${marca}</span>
         <span class='px-2 py-1 bg-black text-white rounded text-xs font-light'>#${subcat}</span>
+        <span class='px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-light'>#${talle}</span>
+        <span class='px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-light'>#${genero}</span>
       </div>
       <span class='text-base text-green-400 font-semibold'>${precio} USD</span>
-      <a href='${href}' class='py-2 px-4 border border-gray-200 rounded mt-auto hover:bg-gray-100 text-black'>Ver producto</a>
+      <a href='/productos/${encodeURIComponent(product.id)}' class='ver-producto py-2 px-4 border border-gray-200 rounded mt-auto hover:bg-gray-100 text-black'>Ver producto</a>
     `;
-        productosDiv.appendChild(card);
-    });
-    renderPaginacion(Math.ceil(productos.length / productosPorPagina));
+
+    productosDiv.appendChild(card);
+  });
+
+  renderPaginacion();
 }
 
-function renderPaginacion(total) {
-  const paginacionDiv = document.getElementById("paginacion");
-  if (!paginacionDiv) return;
-  paginacionDiv.innerHTML = "";
-  if (total <= 1) return;
-  for (let i = 1; i <= total; i++) {
-    const btn = document.createElement("button");
-    btn.className = `px-3 py-1 rounded ${i === currentPage ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`;
-    btn.textContent = i;
-    btn.onclick = function () {
-      currentPage = i;
-      renderProducts(productosFiltrados);
-    };
-    paginacionDiv.appendChild(btn);
+function renderFilters() {
+  const marcas = [...new Set(allProducts.map(p => p.marca))];
+  const categorias = [...new Set(allProducts.map(p => p["sub-clase"]))];
+  const talles = [...new Set(allProducts.map(p => p.talles))];
+  const generos = [...new Set(allProducts.map(p => p.genero))];
+
+  const marcasDiv = document.getElementById("categorias-container");
+  const categoriasDiv = document.getElementById("subcategorias-container");
+  const tallesDiv = document.getElementById("talle-container");
+  const generosDiv = document.getElementById("genero-container");
+
+  marcasDiv.innerHTML = "";
+  categoriasDiv.innerHTML = "";
+  tallesDiv.innerHTML = "";
+  generosDiv.innerHTML = "";
+
+  renderFilterCategory(marcas, marcasDiv, "marca");
+  renderFilterCategory(categorias, categoriasDiv, "subcategoria");
+  renderFilterCategory(talles, tallesDiv, "talle");
+  renderFilterCategory(generos, generosDiv, "genero");
+}
+
+function renderFilterCategory(items, container, type) {
+  items.forEach(item => {
+    const span = document.createElement("span");
+    span.textContent = item;
+    span.className = "filter-span";
+    span.dataset.type = type;
+    span.dataset.value = item;
+
+    span.onclick = () => toggleFilter(span);
+    container.appendChild(span);
+  });
+}
+
+function toggleFilter(span) {
+  const type = span.dataset.type;
+  const value = span.dataset.value;
+
+  if (span.classList.contains("active")) {
+    span.classList.remove("active");
+    clearSelectedFilter(type);
+  } else {
+    clearSelectedFilter(type);
+    span.classList.add("active");
+    setSelectedFilter(type, value);
   }
+
+  applyFilters();
+}
+
+function clearSelectedFilter(type) {
+  if (type === "marca") selectedMarca = null;
+  if (type === "subcategoria") selectedSubcategoria = null;
+  if (type === "talle") selectedTalle = null;
+  if (type === "genero") selectedGenero = null;
+
+  const container = document.querySelector(`[data-type="${type}"]`);
+  const spans = document.querySelectorAll(`.filter-span[data-type="${type}"]`);
+  spans.forEach(span => span.classList.remove("active"));
+}
+
+function setSelectedFilter(type, value) {
+  if (type === "marca") selectedMarca = value;
+  if (type === "subcategoria") selectedSubcategoria = value;
+  if (type === "talle") selectedTalle = value;
+  if (type === "genero") selectedGenero = value;
 }
 
 function applyFilters() {
-    let filtrados = allProducts.slice();
-    if (selectedMarca){
-        filtrados = filtrados.filter(p=> safeField(p,'marca') === selectedMarca);
-    }
-    if (selectedSubcategoria) {
-        filtrados = filtrados.filter(p => safeField(p,'subcategoria','sub-clase','sub_clase') === selectedSubcategoria);
-    }
-    if (searchQuery) {
-        filtrados = filtrados.filter(p =>
-            (safeField(p,'nombre') || "").toLowerCase().includes(searchQuery) ||
-            (safeField(p,'marca') || "").toLowerCase().includes(searchQuery) ||
-            (safeField(p,'subcategoria','sub-clase','sub_clase') || "").toLowerCase().includes(searchQuery)
-        );
-    }
-    currentPage = 1;
-    renderProducts(filtrados);
+  productosFiltrados = allProducts.filter(product => {
+    return (
+      (!selectedMarca || product.marca === selectedMarca) &&
+      (!selectedSubcategoria || product["sub-clase"] === selectedSubcategoria) &&
+      (!selectedTalle || product.talles === selectedTalle) &&
+      (!selectedGenero || product.genero === selectedGenero) &&
+      (!searchQuery || product.nombre.toLowerCase().includes(searchQuery))
+    );
+  });
+
+  currentPage = 1;
+  renderProducts();
 }
 
-function handleCategoryClick(event) {
-    if (event.target.tagName === "SPAN") {
-        const clickedMarca = event.target.textContent;
-        if (selectedMarca === clickedMarca) {
-            selectedMarca = null;
-            event.target.classList.remove("active");
-        } else {
-            selectedMarca = clickedMarca;
-            document.querySelectorAll("#categorias-container span").forEach(span => span.classList.remove("active"));
-            event.target.classList.add("active");
-        }
-        applyFilters();
-    }
-}
+function renderPaginacion() {
+  const paginationDiv = document.getElementById("paginacion");
+  paginationDiv.innerHTML = "";
 
-function handleSubcategoryClick(event) {
-    if (event.target.tagName === "SPAN") {
-        const clickedSubcat = event.target.textContent;
-        if (selectedSubcategoria === clickedSubcat) {
-            selectedSubcategoria = null;
-            event.target.classList.remove("active");
-        } else {
-            selectedSubcategoria = clickedSubcat;
-            document.querySelectorAll("#subcategorias-container span").forEach(span => span.classList.remove("active"));
-            event.target.classList.add("active");
-        }
-        applyFilters();
-    }
+  const totalPages = Math.ceil(productosFiltrados.length / productosPorPagina);
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.className = `pagination-btn ${i === currentPage ? "active" : ""}`;
+    btn.onclick = () => {
+      currentPage = i;
+      renderProducts();
+    };
+    paginationDiv.appendChild(btn);
+  }
 }
 
 function handleSearch() {
-    searchQuery = (document.getElementById('buscador')?.value || "").toLowerCase();
-    applyFilters();
+  searchQuery = document.getElementById("buscador").value.toLowerCase();
+  applyFilters();
+}
+
+function viewProduct(id) {
+  window.location.href = `/productos/${id}`;
 }
 
 loadProductos();
