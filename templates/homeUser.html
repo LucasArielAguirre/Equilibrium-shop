@@ -24,7 +24,6 @@
         <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="search"></i></button>
         <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="user"></i></button>
       </div>
-      <script>feather.replace()</script>
     </nav>
   </header>
 
@@ -95,13 +94,11 @@
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-3xl font-bold mb-8 text-center">Más vendidos</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        
-        <!-- Producto -->
+
         <div class="bg-gray-50 p-4 rounded-xl shadow hover:shadow-lg transition">
           <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80" alt="Producto" class="rounded-lg mb-4 aspect-[4/5] object-cover w-full">
           <h3 class="font-semibold text-lg">Remera Oversize</h3>
           <p class="text-gray-600">$8500</p>
-          <!-- Botón centrado -->
           <div class="mt-3 flex justify-center">
             <button class="ver-producto px-6 py-2 bg-gradient-to-r from-indigo-800 to-purple-800 text-white font-semibold rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition transform" 
                     data-nombre="Remera Oversize" 
@@ -115,7 +112,6 @@
           <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Producto" class="rounded-lg mb-4 aspect-[4/5] object-cover w-full">
           <h3 class="font-semibold text-lg">Campera Denim</h3>
           <p class="text-gray-600">$15000</p>
-          <!-- Botón centrado -->
           <div class="mt-3 flex justify-center">
             <button class="ver-producto px-6 py-2 bg-gradient-to-r from-indigo-800 to-purple-800 text-white font-semibold rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition transform" 
                     data-nombre="Campera Denim" 
@@ -174,15 +170,8 @@
     <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
   </footer>
 
-  <!-- SwiperJS -->
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script>
-    var swiper = new Swiper(".mySwiper", {
-      loop: true,
-      autoplay: { delay: 4000 },
-      pagination: { el: ".swiper-pagination", clickable: true },
-      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
-    });
-  </script>
+  <script src="../static/js/homeUser.js"></script>
 </body>
 </html>
