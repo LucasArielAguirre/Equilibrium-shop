@@ -1,16 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>{{ producto.nombre }} | Equilibrium Shop</title>
 </head>
-<body class="h-screen bg-white w-full">
-    <div class="container mx-auto">
-        <h1 class="text-2xl font-bold mb-4">Detalles del Producto</h1>
-        <div id="producto-details" class="bg-white p-4 rounded shadow text-black">
-            {producto.nombre}
-        </div>
+<body class="bg-white min-h-screen text-black">
+
+  <!-- Header -->
+  <header class="w-full bg-white text-white py-4 px-6 shadow">
+    <a href="{{ url_for('routes.productos') }}" class="font-light hover:underline text-black">← Volver a productos</a>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="max-w-5xl mx-auto p-6 flex flex-col md:flex-row gap-8 mt-6">
+
+    <!-- Imagen -->
+    <div class="md:w-1/2 flex justify-center items-start">
+      <img src="{{ producto.img or 'https://via.placeholder.com/400x400?text=Sin+Imagen' }}"
+           alt="{{ producto.nombre }}"
+           class="rounded-lg shadow-lg max-h-[450px] object-contain"/>
     </div>
+
+    <!-- Detalles -->
+    <div class="md:w-1/2 flex flex-col gap-4">
+      <h1 class="text-3xl text-black font-semibold">{{ producto.nombre }}</h1>
+
+      <div class="flex gap-2 flex-wrap">
+        {% if producto.marca %}
+          <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">#{{ producto.marca }}</span>
+        {% endif %}
+        {% if producto["sub-clase"] %}
+          <span class="px-2 py-1 bg-black text-white rounded text-xs">#{{ producto["sub-clase"] }}</span>
+        {% endif %}
+        {% if producto.talles %}
+          <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">#{{ producto.talles }}</span>
+        {% endif %}
+        {% if producto.genero %}
+          <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">#{{ producto.genero }}</span>
+        {% endif %}
+      </div>
+
+      <p class="text-2xl text-green-500 font-semibold">{{ producto.precio }} $USD</p>
+
+      {% if producto.cantidad is defined %}
+        <p class="text-gray-500">Stock disponible: {{ producto.cantidad }}</p>
+      {% endif %}
+
+      <form method="POST" action="">
+        <button type="submit" class="bg-red-400 text-white px-6 py-3 rounded-lg shadow hover:bg-red-500 transition">
+          Comprar
+        </button>
+      </form>
+    </div>
+  </main>
+  <section class="max-w-5xl mx-auto p-6 mt-6 bg-black min-h-[200px] mb-10 justify-center flex">
+    <h1 class="text-white">Comentarios</h1>
+  </section>
+
+<footer class="bg-black text-white py-10 ">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-bold mb-3">Equilibrium Shop</h3>
+        <p class="text-gray-400">Moda para todos, con estilo y comodidad.</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3">Enlaces</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="/politicas" class="hover:text-white">Políticas de devolución</a></li>
+          <li><a href="/contacto" class="hover:text-white">Contacto</a></li>
+          <li><a href="/nosotros" class="hover:text-white">Sobre nosotros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3">Síguenos</h3>
+        <div class="flex space-x-4 text-2xl">
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">🐦</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
+  </footer>
+
 </body>
 </html>
