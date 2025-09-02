@@ -6,18 +6,22 @@ products_comentary_bp = Blueprint("products_comentary",__name__)
 @products_comentary_bp.route("/agregarComentarioProducto/<id_producto>", methods=["POST"])
 def agregarComentario(id_producto):
     if "usuario" not in session:
-        flash("debes iniciar sesión para acceder a esta pagina")
+        flash("Debes iniciar sesión para acceder a esta página")
         return redirect(url_for("auth.login"))
     
     if request.method == "POST":
         usuario = session.get("usuario")
         comentario = request.form.get("comentario")
-        respuesta = agregar_comentario_producto(comentario,usuario["id"],usuario["nombre"],id_producto)
+        
+        print(f"ID del producto recibido: {id_producto}")
+        
+        respuesta = agregar_comentario_producto(comentario, usuario["id"], usuario["nombre"], id_producto)
         if respuesta:
-            return redirect(url_for("routes.productos"))    
+            flash("Comentario agregado correctamente")
+            return redirect(url_for("routes.productos", id=id_producto))    
         else:
-            flash("el comentario no se pudo agregar")
-            return redirect(url_for("routes.productos"))
+            flash("El comentario no se pudo agregar")
+            return redirect(url_for("routes.productos", id=id_producto))
 
 @products_comentary_bp.route("/eliminarComentarioProducto/<id_comentario>")
 def eliminarComentario(id_comentario):
@@ -41,9 +45,9 @@ def editarComentario(id_comentario,id_producto):
             flash("el comentario no se pudo editar")
             return redirect(url_for("routes.productos"))
 
-@products_comentary_bp.route("/obtenerComentariosProducto")  
-def obtenerComentarios():
-    respuesta = obtener_comentarios_producto()
+@products_comentary_bp.route("/obtenerComentariosProducto/<id_producto>")  
+def obtenerComentarios(id_producto):
+    respuesta = obtener_comentarios_producto(id_producto)
     if respuesta == False:
         return False
     return jsonify({"comentarios":respuesta})

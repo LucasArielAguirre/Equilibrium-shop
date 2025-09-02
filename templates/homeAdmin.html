@@ -6,8 +6,58 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Equilibrium Shop | Admin</title>
 </head>
-<body class="min-h-screen bg-white text-gray-900 antialiased">
-        <h1>Bienvenido a Equilibrium Shop</h1>
-        <p class="mt-4">Como administrador, puedes gestionar productos, pedidos y usuarios.</p>
+<body class="bg-white min-h-screen w-full flex flex-col">
+    <aside class="bg-aside-bg w-[20%] ml-[30px] h-[80%] p-6 flex flex-col absolute left-0 top-12 shadow-lg z-10 rounded-xl border border-border">
+        <h2 class="text-xl font-semibold mb-4">Marcas</h2>
+        <div id="categorias-container" class="space-y-2" onclick="handleCategoryClick(event)">
+        </div>
+        <h2 class="text-sm font-semibold mb-4 mt-2">Subcategorías</h2>
+        <div id="subcategorias-container" class="space-y-2" onclick="handleSubcategoryClick(event)"></div>
+        <h2 class="text-sm font-semibold mb-4 mt-2">Talle</h2>
+        <div id="talle-container" class="space-y-2" onclick="handleSizeClick(event)">
+        </div>
+        <h2 class="text-sm font-semibold mb-4 mt-2">Tipos</h2>
+        <div id="genero-container" class="space-y-2" onclick="handleGeneroClick(event)">
+        </div>
+    </aside>    
+
+    <main class="ml-[25%] w-[75%] p-6 flex flex-col mt-12 overflow-y-auto min-h-screen">
+        <h2 class="text-2xl text-center uppercase text-red-400 font-light elegant-title mb-4">Productos</h2>
+        <div class="flex justify-between items-center mb-4">
+            <input id="buscador" type="text" placeholder="Buscar productos..." class="px-3 py-2 rounded border border-red-600 font-light w-full bg-white text-black" oninput="handleSearch()" />
+            <a href="/agregarProducto" class="ml-4 px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition flex items-center">
+                <i class="mr-2">+</i> Agregar Producto
+            </a>
+        </div>
+        <div id="productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="paginacion" class="flex justify-center items-center mt-4 space-x-2"></div>
+    </main>
+
+    <footer class="bg-black text-white py-10 w-full mt-auto flex">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="font-bold mb-3">Equilibrium Shop</h3>
+                <p class="text-gray-400">Moda para todos, con estilo y comodidad.</p>
+            </div>
+            <div>
+                <h3 class="font-bold mb-3">Enlaces</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="/politicas" class="hover:text-white">Políticas de devolución</a></li>
+                    <li><a href="/contacto" class="hover:text-white">Contacto</a></li>
+                    <li><a href="/nosotros" class="hover:text-white">Sobre nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold mb-3">Síguenos</h3>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
+    </footer>
+    <script src="/static/js/productosAdmin.js"></script>
 </body>
 </html>

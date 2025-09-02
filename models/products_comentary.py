@@ -24,9 +24,9 @@ def editar_comentario_producto(id_producto,id_comentario,comentario,id_usuario,n
     respuesta = update_json(f"productsComentarios/{id_comentario}")
     return respuesta
 
-def obtener_comentarios_producto():
+def obtener_comentarios_producto(id_producto):
     respuesta = get_json("ProductsComentarios")
     if not respuesta:
         return False
-    return respuesta
-    
+    comentarios_filtrados = [comentario for comentario in respuesta.values() if comentario["id_producto"] == id_producto]
+    return comentarios_filtrados

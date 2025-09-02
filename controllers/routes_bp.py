@@ -37,3 +37,4 @@ def contactos():
         return redirect(url_for("auth.login"))
     return render_template("contactos.html")
 
+

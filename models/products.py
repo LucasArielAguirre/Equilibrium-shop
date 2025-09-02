@@ -33,10 +33,12 @@ def pedir_products():
     datos = get_json("productos")
     if not datos:
         return False
-    return datos
+    productos = {key: {"id": key, **value} for key, value in datos.items()}
+    return productos
 
 def ver_products(id):
     datos = get_json(f"productos/{id}")
     if not datos:
         return False
+    datos["id"] = id
     return datos
