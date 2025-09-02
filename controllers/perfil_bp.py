@@ -1,37 +1,37 @@
-from flask import Flask, render_template, redirect, request, Blueprint, session
-from models.db import *
-from models.authUser import hashedPassword
+from flask import flash, jsonify,render_template, redirect, request, Blueprint, session, url_for
+from models.perfil import *
+
 perfil_bp = Blueprint("perfil", __name__)
 
-@perfil_bp.route("/perfil/editar", methods=["POST", "GET"])
+
+@perfil_bp.route("/editarPerfil", methods=["POST", "GET"])
 def editarPerfil():
     if "usuario" not in session:
-        return redirect("/login")
+        flash("debes iniciar sesión para acceder a esta pagina")
+        return redirect(url_for("auth.login"))
     
     if request.method == "POST":
+        imagen = request.form.get("img")
         nombre = request.form.get("nombre")
         email = request.form.get("email")
         password = request.form.get("password")
-
-        datos_a_actualizar = {}
-        if nombre:
-            datos_a_actualizar["nombre"] = nombre
-        if email:
-            datos_a_actualizar["email"] = email
-        if password:
-            datos_a_actualizar["contrasena"] = hashedPassword(password)
-
-        if "usuario" in session:
-            update_json(f"usuarios/{session['usuario']['id']}", datos_a_actualizar)
-
-        return redirect("/perfil/editar")
-    return render_template("editarPerfil.html")
-
+        
+        respuesta = editar_perfil(session["usuario"]["id"],imagen, nombre, email, password)
+        if respuesta:
+            flash("su perfil se actualizo correctamente")
+            return redirect(url_for("perfil.editarPerfil"))
+        else:
+            flash("ocurrio un error al actualizar su perfil")
+            return redirect(url_for("perfil.editarPerfil"))
+    datos = obtener_datos_usuario()
+    return render_template("editarPerfil.html", usuario = datos)
+        
 @perfil_bp.route("/datosUser")
 def datosUser():
-    pass
+    datos = datos_user()
+    return jsonify({"usuario": datos})
 
-@perfil_bp.route("/perfil/cerrar_sesion")
+@perfil_bp.route("/cerrar_sesion")
 def cerrar_sesion():
     session.clear()
-    return redirect("/") 
+    return redirect(url_for("auth.login")) 
