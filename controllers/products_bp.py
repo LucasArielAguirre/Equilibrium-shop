@@ -11,13 +11,14 @@ def agregarProductos():
     
     if request.method == "POST":
         img = request.form.get("img",)
+        nombre = request.form.get("nombre",)
         marca = request.form.get("marca",)
         precio = request.form.get("precio",)
         subClase = request.form.get("sub-clase",)
         talles = request.form.get("talles",)
         cantidad = request.form.get("cantidad",)
         genero = request.form.get("genero",)
-        respuesta = agregar_products(img,marca,precio,talles,subClase,cantidad,genero)
+        respuesta = agregar_products(img,nombre,marca,precio,talles,subClase,cantidad,genero)
 
         if respuesta == True:
             flash("Producto agregado correctamente")
@@ -32,7 +33,7 @@ def editarProductos(id):
     if "admin" not in session:
         flash("No tienes permiso para acceder a esta pagina")
         return redirect(url_for("auth.login"))
-    
+
     if request.method == "POST":
         img = request.form.get("img",)
         nombre = request.form.get("nombre",)
@@ -46,15 +47,12 @@ def editarProductos(id):
         
         if resultado == True:
             flash("Producto editado correctamente")
-            print("hola")
             return redirect(url_for("routes.homeAdmin"))
-            print("hola")
         else:
             flash("No se pudo editar el producto")
-            print("hola desde el else")
             return redirect(url_for("routes.homeAdmin"))  
     datos = ver_products(id)  
-    return render_template("editarProducto.html", producto=datos)        
+    return render_template("editarProducto.html", producto=datos, id=id)        
 
 @products_bp.route("/pedirProductos", methods=["GET"])
 def pedirProductos():

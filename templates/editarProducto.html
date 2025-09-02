@@ -16,7 +16,7 @@
 
     <main class="mt-10 bg-white shadow-md rounded-lg p-6 w-11/12 max-w-2xl mx-auto">
         <h2 class="text-2xl font-bold mb-6 text-center">Editar Producto</h2>
-        <form method="POST" action="/editarProducto/{{ producto.id }}" class="flex flex-col gap-4">
+        <form method="POST" action="{{ url_for('products.editarProductos', id=id) }}" class="flex flex-col gap-4">
             <div>
                 <label for="img" class="block text-gray-700 font-medium">Imagen</label>
                 <input type="text" id="img" name="img" value="{{ producto.img }}" class="w-full border border-gray-300 rounded px-3 py-2">
