@@ -1,19 +1,14 @@
- // Initialize Feather icons
     feather.replace();
 
-    // FAQ Accordion functionality
     document.querySelectorAll('.faq-question').forEach(button => {
       button.addEventListener('click', () => {
         const answer = button.nextElementSibling;
         const icon = button.querySelector('[data-feather="chevron-down"]');
         
-        // Toggle answer visibility
         answer.classList.toggle('hidden');
         
-        // Rotate icon
         icon.classList.toggle('rotate-180');
         
-        // Close other open FAQs (optional - remove if you want multiple open)
         document.querySelectorAll('.faq-question').forEach(otherButton => {
           if (otherButton !== button) {
             const otherAnswer = otherButton.nextElementSibling;
@@ -25,7 +20,6 @@
       });
     });
 
-    // Category filtering
     document.querySelectorAll('.category-filter').forEach(button => {
       button.addEventListener('click', () => {
         document.querySelectorAll('.category-filter').forEach(btn => {
