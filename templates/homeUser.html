@@ -7,58 +7,63 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/feather-icons"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  
 </head>
 <body class="bg-gray-50 text-gray-800">
 
-  <!-- NAVBAR -->
   <header class="sticky top-0 z-50 bg-white shadow">
     <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
       <div class="font-bold text-2xl">Equilibrium Shop</div>
       <ul class="hidden md:flex space-x-8">
-        <li><a href="/" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Inicio</a></li>
-        <li><a href="../templates/productos.html" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Productos</a></li>
-        <li><a href="/faqs" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">FAQs</a></li>
-        <li><a href="/about" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">About</a></li>        
+        <li><a href="/home" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Inicio</a></li>
+        <li><a href="/productos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Productos</a></li>
+        <li><a href="/contactos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Contacto</a></li>
+        <li><a href="/sobreNosotros" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Sobre Nosotros</a></li>        
       </ul>
       <div class="flex space-x-4">
-        <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="search"></i></button>
-        <button class="p-2 hover:bg-gray-200 rounded-full transition"><i data-feather="user"></i></button>
+        <a class="p-2 hover:bg-gray-200 rounded-full transition" id="userButton"><i data-feather="user"></i></a>
+             <div id="userMenu" class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 hidden transform origin-top-right transition-all duration-200 scale-95 opacity-0">
+    <a href="/perfil" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition">
+      <i data-feather="user" class="inline w-4 h-4 mr-2"></i> Ver perfil
+    </a>
+    <div class="border-t border-gray-100 my-1"></div>
+    <a href="/cerrar_sesion" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-red-600 transition">
+      <i data-feather="log-out" class="inline w-4 h-4 mr-2"></i> Cerrar sesión
+    </a>
+  </div>
+      </div>
       </div>
     </nav>
   </header>
 
-  <!-- HERO con carrusel -->
   <section class="relative">
     <div class="swiper mySwiper h-[70vh]">
       <div class="swiper-wrapper">
-        <!-- Slide 1 -->
         <div class="swiper-slide relative">
           <img src="../static/images/tienda.png" 
                class="w-full h-full object-cover"/>
           <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center px-6">
             <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Nueva Colección</h1>
             <p class="mb-6 text-lg">Descubrí lo último en moda urbana.</p>
-            <a href="../templates/productos.html" class="px-8 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition">Comprar ahora</a>
+            <a href="/productos" class="px-8 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition">Comprar ahora</a>
           </div>
         </div>
-        <!-- Slide 2 -->
         <div class="swiper-slide relative">
           <img src="../static/images/tienda2.png" 
                class="w-full h-full object-cover"/>
           <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center px-6">
             <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Looks para todos</h1>
             <p class="mb-6 text-lg">Estilo y comodidad en un solo lugar.</p>
-            <a href="../templates/productos.html" class="px-8 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition">Explorar</a>
+            <a href="/productos" class="px-8 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition">Explorar</a>
           </div>
         </div>
-        <!-- Slide 3 -->
         <div class="swiper-slide relative">
           <img src="../static/images/ventanal-ropa.png" 
                class="w-full h-full object-cover"/>
           <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center px-6">
             <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Ofertas especiales</h1>
             <p class="mb-6 text-lg">Hasta 30% OFF en seleccionados.</p>
-            <a href="../templates/productos.html" class="px-8 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition">Ver ofertas</a>
+            <a href="/productos" class="px-8 py-3 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition">Ver ofertas</a>
           </div>
         </div>
       </div>
@@ -68,20 +73,19 @@
     </div>
   </section>
 
-  <!-- CATEGORÍAS -->
   <section class="py-12 bg-gray-50">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-3xl font-bold text-center mb-8">Categorías</h2>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
-        <div class="group cursor-pointer">
+        <div class="">
           <img src="../static/images/hombre.png" alt="Hombre" class="w-32 h-32 object-cover rounded-full mx-auto shadow-md transform transition duration-300 group-hover:scale-110 group-hover:shadow-xl">
           <h3 class="mt-4 text-lg font-semibold transition duration-300 group-hover:text-indigo-600">Hombre</h3>
         </div>
-        <div class="group cursor-pointer">
+        <div class="">
           <img src="../static/images/mujer.png" alt="Mujer" class="w-32 h-32 object-cover rounded-full mx-auto shadow-md transform transition duration-300 group-hover:scale-110 group-hover:shadow-xl">
           <h3 class="mt-4 text-lg font-semibold transition duration-300 group-hover:text-pink-600">Mujer</h3>
         </div>
-        <div class="group cursor-pointer">
+        <div class="">
           <img src="../static/images/niños.png" alt="Niños" class="w-32 h-32 object-cover rounded-full mx-auto shadow-md transform transition duration-300 group-hover:scale-110 group-hover:shadow-xl">
           <h3 class="mt-4 text-lg font-semibold transition duration-300 group-hover:text-green-600">Niños</h3>
         </div>
@@ -89,49 +93,22 @@
     </div>
   </section>
   
-  <!-- PRODUCTOS DESTACADOS -->
   <section class="bg-white py-16">
-    <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-3xl font-bold mb-8 text-center">Más vendidos</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-
-        <div class="bg-gray-50 p-4 rounded-xl shadow hover:shadow-lg transition">
-          <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80" alt="Producto" class="rounded-lg mb-4 aspect-[4/5] object-cover w-full">
-          <h3 class="font-semibold text-lg">Remera Oversize</h3>
-          <p class="text-gray-600">$8500</p>
-          <div class="mt-3 flex justify-center">
-            <button class="ver-producto px-6 py-2 bg-gradient-to-r from-indigo-800 to-purple-800 text-white font-semibold rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition transform" 
-                    data-nombre="Remera Oversize" 
-                    data-precio="8500">
-              Ver Producto
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-gray-50 p-4 rounded-xl shadow hover:shadow-lg transition">
-          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Producto" class="rounded-lg mb-4 aspect-[4/5] object-cover w-full">
-          <h3 class="font-semibold text-lg">Campera Denim</h3>
-          <p class="text-gray-600">$15000</p>
-          <div class="mt-3 flex justify-center">
-            <button class="ver-producto px-6 py-2 bg-gradient-to-r from-indigo-800 to-purple-800 text-white font-semibold rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition transform" 
-                    data-nombre="Campera Denim" 
-                    data-precio="15000">
-              Ver Producto
-            </button>
-          </div>
-        </div>
-
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-center">Más vendidos</h2>
+    <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"> 
+      <div class="flex justify-center items-center col-span-full py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-zinc-800"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- BANNER PROMOCIONAL -->
   <section class="bg-black text-white py-10 text-center">
     <h2 class="text-2xl font-bold">Envío gratis en compras superiores a $49.999</h2>
     <p class="mt-2 text-gray-300">Promoción válida solo por esta semana</p>
   </section>
 
-  <!-- NEWSLETTER -->
   <section class="bg-gray-100 py-16">
     <div class="max-w-3xl mx-auto text-center px-6">
       <h2 class="text-3xl font-bold mb-4">Suscríbete y recibe un 10% OFF</h2>
@@ -143,7 +120,6 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="bg-black text-white py-10">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
@@ -169,9 +145,8 @@
     </div>
     <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
   </footer>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="../static/js/homeUser.js"></script>
+  <script src="/static/js/user.js"></script>
 </body>
 </html>

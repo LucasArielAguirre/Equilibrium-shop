@@ -11,13 +11,14 @@ def agregarProductos():
     
     if request.method == "POST":
         img = request.form.get("img",)
+        nombre = request.form.get("nombre",)
         marca = request.form.get("marca",)
         precio = request.form.get("precio",)
-        subClase = request.form.get("sub-clase",)
         talles = request.form.get("talles",)
+        subClase = request.form.get("sub-clase",)
         cantidad = request.form.get("cantidad",)
         genero = request.form.get("genero",)
-        respuesta = agregar_products(img,marca,precio,talles,subClase,cantidad,genero)
+        respuesta = agregar_products(img, nombre, marca, precio, talles, subClase, cantidad, genero)
 
         if respuesta == True:
             flash("Producto agregado correctamente")
@@ -61,11 +62,16 @@ def pedirProductos():
         return False
     return jsonify({"productos":datos})
 
-@products_bp.route("/borrarProducto/<id>", methods=["GET"])
+@products_bp.route("/borrarProducto/<id>")
 def borrarProductos(id):
-    if request.method == "POST":
-        respuesta = borrar_products(id)
-        return respuesta
+    respuesta = borrar_products(id)
+    if respuesta == True:
+        flash("Producto eliminado correctamente")
+        return redirect(url_for("routes.homeAdmin"))
+    else:
+        flash("No se pudo eliminar el producto")
+        return redirect(url_for("routes.homeAdmin"))
+
     
 @products_bp.route("/productos/<id>", methods=["GET"])
 def Producto(id):
