@@ -64,7 +64,7 @@ function renderProducts() {
         <a href='/editarProducto/${product.id}' class='text-blue-500 hover:text-blue-600 flex items-center'>
           <i data-feather="edit" class="mr-2"></i> Editar
         </a>
-        <form method="POST" action="/borrarProducto/${product.id}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
+        <form method="GET" action="/borrarProducto/${product.id}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
           <button type="submit" class="text-red-500 hover:text-red-600 flex items-center">
             <i data-feather="trash-2" class="mr-2"></i> Eliminar
           </button>

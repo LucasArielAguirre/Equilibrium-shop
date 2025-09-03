@@ -21,12 +21,11 @@ def editar_comentario_producto(id_producto,id_comentario,comentario,id_usuario,n
              "id_usuario":id_usuario,
              "nombre":nombre_usuario
              }
-    respuesta = update_json(f"productsComentarios/{id_comentario}")
+    respuesta = update_json(f"ProductsComentarios/{id_comentario}", datos)
     return respuesta
 
-def obtener_comentarios_producto():
+def obtener_comentarios_producto(id_producto):
     respuesta = get_json("ProductsComentarios")
     if not respuesta:
-        return False
+        return []
     return respuesta
-    

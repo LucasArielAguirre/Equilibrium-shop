@@ -61,11 +61,15 @@ def pedirProductos():
         return False
     return jsonify({"productos":datos})
 
-@products_bp.route("/borrarProducto/<id>", methods=["GET"])
+@products_bp.route("/borrarProducto/<id>")
 def borrarProductos(id):
-    if request.method == "POST":
-        respuesta = borrar_products(id)
-        return respuesta
+    respuesta = borrar_products(id)
+    if respuesta == True:
+        flash("el producto se elimino correctamente")
+        return redirect(url_for("routes.homeAdmin"))
+    else:
+        flash("no se puedo eliminar")
+        return redirect(url_for("routes.homeAdmin"))
     
 @products_bp.route("/productos/<id>", methods=["GET"])
 def Producto(id):

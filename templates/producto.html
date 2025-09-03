@@ -4,61 +4,92 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/static/css/styles.css">
   <title>{{ producto.nombre }} | Equilibrium Shop</title>
 </head>
 <body class="bg-white min-h-screen text-black">
 
-  <!-- Header -->
   <header class="w-full bg-white text-white py-4 px-6 shadow">
     <a href="{{ url_for('routes.productos') }}" class="font-light hover:underline text-black">← Volver a productos</a>
   </header>
 
-  <!-- Contenido principal -->
-  <main class="max-w-5xl mx-auto p-6 flex flex-col md:flex-row gap-8 mt-6">
-
-    <!-- Imagen -->
-    <div class="md:w-1/2 flex justify-center items-start">
-      <img src="{{ producto.img or 'https://via.placeholder.com/400x400?text=Sin+Imagen' }}"
-           alt="{{ producto.nombre }}"
-           class="rounded-lg shadow-lg max-h-[450px] object-contain"/>
-    </div>
-
-    <!-- Detalles -->
-    <div class="md:w-1/2 flex flex-col gap-4">
-      <h1 class="text-3xl text-black font-semibold">{{ producto.nombre }}</h1>
-
-      <div class="flex gap-2 flex-wrap">
-        {% if producto.marca %}
-          <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">#{{ producto.marca }}</span>
-        {% endif %}
-        {% if producto["sub-clase"] %}
-          <span class="px-2 py-1 bg-black text-white rounded text-xs">#{{ producto["sub-clase"] }}</span>
-        {% endif %}
-        {% if producto.talles %}
-          <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">#{{ producto.talles }}</span>
-        {% endif %}
-        {% if producto.genero %}
-          <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">#{{ producto.genero }}</span>
-        {% endif %}
+  <main class="max-w-5xl mx-auto mt-10 mb-12">
+    <div class="bg-white shadow-xl rounded-lg overflow-hidden flex flex-col md:flex-row">
+      <div class="md:w-1/2 bg-zinc-100 flex justify-center items-center p-8 relative">
+        <div class="absolute top-4 left-4 bg-zinc-900 text-white px-3 py-1 rounded-full text-xs font-medium">
+          {{ producto.genero }}
+        </div>
+        <img src="{{ producto.img or 'https://via.placeholder.com/400x400?text=Sin+Imagen' }}"
+             alt="{{ producto.nombre }}"
+             class="max-h-[450px] object-contain"/>
       </div>
-
-      <p class="text-2xl text-green-500 font-semibold">{{ producto.precio }} $USD</p>
-
-      {% if producto.cantidad is defined %}
-        <p class="text-gray-500">Stock disponible: {{ producto.cantidad }}</p>
-      {% endif %}
-
-      <form method="POST" action="">
-        <button type="submit" class="bg-red-400 text-white px-6 py-3 rounded-lg shadow hover:bg-red-500 transition">
-          Comprar
-        </button>
-      </form>
+      
+      <div class="md:w-1/2 p-8 flex flex-col gap-5 bg-white border-l border-zinc-100">
+        <div class="border-b border-zinc-100 pb-4">
+          <span class="text-sm text-zinc-500 uppercase tracking-wider">{{ producto.marca }}</span>
+          <h1 class="text-3xl font-light text-zinc-900 mt-1">{{ producto.nombre }}</h1>
+        </div>
+        
+        <div class="flex gap-2 flex-wrap">
+          {% if producto.marca %}
+            <span class="px-3 py-1 bg-zinc-100 text-zinc-800 rounded-full text-xs font-medium">#{{ producto.marca }}</span>
+          {% endif %}
+          {% if producto["sub-clase"] %}
+            <span class="px-3 py-1 bg-zinc-900 text-white rounded-full text-xs font-medium">#{{ producto["sub-clase"] }}</span>
+          {% endif %}
+          {% if producto.talles %}
+            <span class="px-3 py-1 bg-zinc-200 text-zinc-800 rounded-full text-xs font-medium">#{{ producto.talles }}</span>
+          {% endif %}
+        </div>
+        
+        <div class="mt-2">
+          <span class="text-sm text-zinc-500">Precio</span>
+          <p class="text-3xl font-semibold text-zinc-900">{{ producto.precio }} <span class="text-lg font-normal text-green-500">$USD</span></p>
+        </div>
+        
+        {% if producto.cantidad is defined %}
+          <div class="flex items-center gap-2 bg-zinc-50 p-3 rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0v10a2 2 0 01-2 2H8a2 2 0 01-2-2V7m10 10v-6M8 17v-6" />
+            </svg>
+            <span class="text-zinc-700">Stock disponible: <span class="font-medium">{{ producto.cantidad }}</span></span>
+          </div>
+        {% endif %}
+        
+        <form method="POST" action="" class="mt-4">
+          <button type="submit" class="w-full bg-zinc-900 text-white px-6 py-4 rounded-lg shadow-lg hover:bg-zinc-800 transition-colors duration-200 flex items-center justify-center gap-2 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            Añadir al carrito
+          </button>
+        </form>
+      </div>
     </div>
   </main>
-  <section class="max-w-5xl mx-auto p-6 mt-6 bg-black min-h-[200px] mb-10 justify-center flex">
-    <h1 class="text-white">Comentarios</h1>
-  </section>
+<section class="max-w-5xl mx-auto p-8 mt-6 bg-zinc-950 min-h-fit mb-10 justify-center flex flex-col rounded-lg shadow-xl">
+  <h1 class="text-white text-2xl mb-6 font-light flex items-center">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+    </svg>
+    Comentarios
+  </h1>
 
+  <form method="POST" action="/agregarComentarioProducto/{{ producto.id }}" class="flex flex-col gap-4 mb-8">
+    <div class="relative">
+      <textarea name="comentario" id="comentario" rows="3" placeholder="¿Qué opinas de este producto?"
+                class="w-full p-4 rounded-lg border border-zinc-700 text-white bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-500 resize-none shadow-inner"></textarea>
+    </div>
+    <button type="submit" class="bg-zinc-100 text-zinc-900 px-6 py-3 rounded-lg hover:bg-white transition-colors duration-200 font-medium shadow-md self-end flex items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+      </svg>
+      Enviar Comentario
+    </button>
+  </form>
+
+  <div class="w-full mt-4 space-y-6" id="comentarios" data-producto-id="{{ producto.id }}"></div>
+</section>
 <footer class="bg-black text-white py-10 ">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
@@ -85,5 +116,6 @@
     <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
   </footer>
 
+  <script src="/static/js/comentarios.js"></script>
 </body>
 </html>
