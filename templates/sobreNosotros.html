@@ -11,21 +11,28 @@
 <body class="bg-black min-h-screen text-white leading-relaxed">
 <header class="sticky top-0 z-50 bg-white shadow">
     <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="font-bold text-2xl">Equilibrium Shop</div>
+      <div class="font-bold text-2xl text-black">Equilibrium Shop</div>
       <ul class="hidden md:flex space-x-8">
         <li><a href="/home" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Inicio</a></li>
         <li><a href="/productos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Productos</a></li>
-        <li><a href="/faqs" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">FAQs</a></li>
-        <li><a href="/sobreNosotros" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Sobre Nosotros</a></li>        
+        <li><a href="/contactos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Contacto</a></li>
+        <li><a href="/sobreNosotros" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Sobre nosotros</a></li>        
       </ul>
       <div class="flex space-x-4">
-        <button class="p-2 hover:bg-gray-200 rounded-full transition color-black"><i data-feather="search"></i></button>
-        <button class="p-2 hover:bg-gray-200 rounded-full transition color-black"><i data-feather="user"></i></button>
+        <a class="p-2 hover:bg-gray-200 text-black rounded-full transition" id="userButton"><i data-feather="user"></i></a>
+             <div id="userMenu" class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 hidden transform origin-top-right transition-all duration-200 scale-95 opacity-0">
+    <a href="/perfil" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition">
+      <i data-feather="user" class="inline w-4 h-4 mr-2"></i> Ver perfil
+    </a>
+    <div class="border-t border-gray-100 my-1"></div>
+    <a href="/cerrar_sesion" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-red-600 transition">
+      <i data-feather="log-out" class="inline w-4 h-4 mr-2"></i> Cerrar sesión
+    </a>
+  </div>
       </div>
-      <script>feather.replace()</script>
+      </div>
     </nav>
   </header>
-
   <main class="max-w-4xl mx-auto p-6 flex flex-col gap-8 mt-6">
     <h1 class="text-3xl font-bold mb-4 text-center">Sobre Nosotros</h1>
 
@@ -94,6 +101,8 @@
     </div>
     <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
   </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/static/js/homeUser.js"></script>
+<script src="/static/js/user.js"></script>
 </body>
 </html>
