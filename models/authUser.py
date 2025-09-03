@@ -41,7 +41,7 @@ def registrarUsuario(nombre,email,contrasena):
     datos = {'nombre':nombre,
              'email':email,
              'contrasena':passwordHasheada,
-             'img':'../static/img/line-md--account.svg'}
+             'img':'../static/images/line-md--account.svg'}
     
     repuesta = post_json("usuarios",datos)
 

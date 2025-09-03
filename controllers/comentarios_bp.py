@@ -27,9 +27,13 @@ def eliminarComentario(id_comentario):
 @comentario_bp.route("/obtenerComentarios")  
 def obtenerComentarios():
     respuesta = obtener_comentarios()
+    usuario = session.get("usuario")
     if respuesta == False:
         return False
-    return jsonify({"comentarios":respuesta})
+    return jsonify({
+        "comentarios": comentarios,
+        "id_usuario_actual": usuario["id"] if usuario else None
+    })
 
 @comentario_bp.route("/editarComentario/<id_comentario>", methods=["POST"])
 def editarComentario(id_comentario):

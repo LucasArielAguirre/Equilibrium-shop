@@ -33,7 +33,7 @@ def editarProductos(id):
     if "admin" not in session:
         flash("No tienes permiso para acceder a esta pagina")
         return redirect(url_for("auth.login"))
-    
+
     if request.method == "POST":
         img = request.form.get("img",)
         nombre = request.form.get("nombre",)
@@ -48,7 +48,6 @@ def editarProductos(id):
         if resultado == True:
             flash("Producto editado correctamente")
             return redirect(url_for("routes.homeAdmin"))
-            
         else:
             flash("No se pudo editar el producto")
             return redirect(url_for("routes.homeAdmin"))  

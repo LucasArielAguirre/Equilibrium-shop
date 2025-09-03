@@ -1,4 +1,4 @@
-from flask import flash,url_for,redirect,request,Blueprint, session,jsonify
+from flask import flash,url_for,redirect,request,Blueprint, session,jsonify,render_template
 from models.products_comentary import *
 
 products_comentary_bp = Blueprint("products_comentary",__name__)
@@ -12,9 +12,7 @@ def agregarComentario(id_producto):
     if request.method == "POST":
         usuario = session.get("usuario")
         comentario = request.form.get("comentario")
-        
-        print(f"ID del producto recibido: {id_producto}")
-        
+               
         respuesta = agregar_comentario_producto(comentario, usuario["id"], usuario["nombre"], id_producto)
         if respuesta:
             flash("Comentario agregado correctamente")
@@ -26,9 +24,10 @@ def agregarComentario(id_producto):
 @products_comentary_bp.route("/eliminarComentarioProducto/<id_comentario>")
 def eliminarComentario(id_comentario):
     respuesta = eliminar_comentario_producto(id_comentario)  
-    return respuesta
+    return redirect(url_for("routes.productos"))
+    	
 
-@products_comentary_bp.route("/editarComentarioProducto/<id_comentario>/<id_producto>", methods=["POST"])
+@products_comentary_bp.route("/editarComentarioProducto/<id_comentario>/<id_producto>", methods=["POST","GET"])
 def editarComentario(id_comentario,id_producto):
     if "usuario" not in session:
         flash("debes iniciar sesión para acceder a esta pagina")
@@ -36,7 +35,7 @@ def editarComentario(id_comentario,id_producto):
     
     if request.method == "POST":
         usuario = session.get("usuario")
-        comentario = request.form.get("comentario")
+        comentario = request.form.get("comentario",)
         respuesta = editar_comentario_producto(id_producto,id_comentario,comentario,usuario["id"],usuario["nombre"])
         if respuesta:
             flash("comentario editado correctamente")
@@ -44,10 +43,11 @@ def editarComentario(id_comentario,id_producto):
         else:
             flash("el comentario no se pudo editar")
             return redirect(url_for("routes.productos"))
+        
+    return render_template("editarComentario.html",id_comentario = id_comentario, id_producto = id_producto)
 
 @products_comentary_bp.route("/obtenerComentariosProducto/<id_producto>")  
 def obtenerComentarios(id_producto):
-    respuesta = obtener_comentarios_producto(id_producto)
-    if respuesta == False:
-        return False
-    return jsonify({"comentarios":respuesta})
+    comentarios = obtener_comentarios_producto(id_producto)     
+
+    return jsonify({"comentarios": comentarios})
