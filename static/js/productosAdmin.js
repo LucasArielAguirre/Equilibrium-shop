@@ -56,18 +56,6 @@ function renderProducts() {
           ${talle}
         </div>
       </div>
-<<<<<<< HEAD
-      <span class='text-base text-green-400 font-semibold'>${precio} USD</span>
-      <div class="flex justify-between items-center mt-4 w-full">
-        <a href='/editarProducto/${product.id}' class='text-blue-500 hover:text-blue-600 flex items-center'>
-          <i data-feather="edit" class="mr-2"></i> Editar
-        </a>
-        <form method="GET" action="/borrarProducto/${product.id}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
-          <button type="submit" class="text-red-500 hover:text-red-600 flex items-center">
-            <i data-feather="trash-2" class="mr-2"></i> Eliminar
-          </button>
-        </form>
-=======
       <div class='flex gap-2 justify-center flex-wrap my-3 w-full'>
         <span class='px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium shadow-sm'>${marca}</span>
         <span class='px-3 py-1 bg-purple-800 text-purple-100 rounded-full text-xs font-medium shadow-sm'>${subcat}</span>
@@ -97,7 +85,6 @@ function renderProducts() {
             </button>
           </form>
         </div>
->>>>>>> 2b3b2ba2cafe4cfdc1954f67c93441dbc88b566a
       </div>
     `;
 

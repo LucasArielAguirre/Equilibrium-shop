@@ -29,9 +29,12 @@ def obtenerComentarios():
     respuesta = obtener_comentarios()
     usuario = session.get("usuario")
     if respuesta == False:
-        return False
+        return jsonify({
+            "comentarios": [],
+            "id_usuario_actual": usuario["id"] if usuario else None
+        })
     return jsonify({
-        "comentarios": comentarios,
+        "comentarios": respuesta,
         "id_usuario_actual": usuario["id"] if usuario else None
     })
 
