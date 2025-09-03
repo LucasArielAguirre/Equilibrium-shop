@@ -31,7 +31,7 @@ def obtenerComentarios():
     if respuesta == False:
         return False
     return jsonify({
-        "comentarios": comentarios,
+        "comentarios": respuesta,
         "id_usuario_actual": usuario["id"] if usuario else None
     })
 
