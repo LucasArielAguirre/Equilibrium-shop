@@ -14,7 +14,6 @@ async function loadProductos() {
     const res = await fetch("/pedirProductos");
     if (!res.ok) throw new Error("Error al cargar productos");
     const data = await res.json();
-    // Convertir las claves del objeto en una propiedad `id` dentro de cada producto
     allProducts = Object.entries(data.productos).map(([key, product]) => ({ id: key, ...product }));
     productosFiltrados = allProducts;
     renderFilters();
@@ -33,14 +32,14 @@ function renderProducts() {
   const productsToShow = productosFiltrados.slice(start, end);
 
   if (productsToShow.length === 0) {
-    productosDiv.innerHTML = "<p>No se encontraron productos.</p>";
+    productosDiv.innerHTML = "<p class='text-center text-zinc-500 py-8 italic'>No se encontraron productos.</p>";
     return;
   }
 
   productsToShow.forEach(product => {
     const card = document.createElement("div");
     card.className =
-      "rounded-lg p-4 flex flex-col items-start mb-4 cursor-pointer bg-white border-border transition-all border hover:shadow-lg h-100";
+      "rounded-lg flex flex-col items-center mb-6 bg-white shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden";
 
     const nombre = product.nombre;
     const img = product.img || "https://via.placeholder.com/150x150?text=Sin+Imagen";
@@ -51,14 +50,13 @@ function renderProducts() {
     const genero = product.genero;
 
     card.innerHTML = `
-      <img src='${img}' alt='${nombre}' class='w-full h-55 object-cover rounded mb-2 text-black'/>
-      <span class='text-lg font-light mb-2 text-black text-xl'>${nombre}</span>
-      <div class='flex gap-2 mb-2 flex-wrap'>
-        <span class='px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-light'>#${marca}</span>
-        <span class='px-2 py-1 bg-black text-white rounded text-xs font-light'>#${subcat}</span>
-        <span class='px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-light'>#${talle}</span>
-        <span class='px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-light'>#${genero}</span>
+      <div class="relative w-full overflow-hidden">
+        <img src='${img}' alt='${nombre}' class='w-full h-64 object-cover transition-transform duration-700 hover:scale-105'/>
+        <div class="absolute top-3 right-3 bg-white shadow-sm px-2 py-1 rounded text-xs font-medium text-zinc-900">
+          ${talle}
+        </div>
       </div>
+<<<<<<< HEAD
       <span class='text-base text-green-400 font-semibold'>${precio} USD</span>
       <div class="flex justify-between items-center mt-4 w-full">
         <a href='/editarProducto/${product.id}' class='text-blue-500 hover:text-blue-600 flex items-center'>
@@ -69,6 +67,37 @@ function renderProducts() {
             <i data-feather="trash-2" class="mr-2"></i> Eliminar
           </button>
         </form>
+=======
+      <div class='flex gap-2 justify-center flex-wrap my-3 w-full'>
+        <span class='px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium shadow-sm'>${marca}</span>
+        <span class='px-3 py-1 bg-purple-800 text-purple-100 rounded-full text-xs font-medium shadow-sm'>${subcat}</span>
+        <span class='px-3 py-1 bg-amber-900 text-amber-100 rounded-full text-xs font-medium shadow-sm'>${genero}</span>
+      </div>
+      <div class="p-5 flex flex-col items-center w-full">
+       
+        <h3 class='text-xl font-light text-zinc-800 text-center mb-3 tracking-tight border-b border-zinc-100 pb-2 w-full'>${nombre}</h3>
+        
+        <span class='text-xl font-semibold text-zinc-800 my-3 bg-zinc-100 px-5 py-1.5 rounded-md shadow-inner'>
+          ${precio} <span class="text-sm font-normal text-zinc-500">USD</span>
+        </span>
+        
+        <div class="flex justify-between items-center mt-4 w-full">
+          <a href='/editarProducto/${product.id}' class='px-4 py-2 bg-zinc-500 text-white rounded hover:bg-zinc-600 transition flex items-center'>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Editar
+          </a>
+          <form method="GET" action="/borrarProducto/${product.id}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
+            <button type="submit" class="px-4 py-2 bg-zinc-800 text-white rounded hover:bg-zinc-900 transition flex items-center cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m5-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3H6V4a1 1 0 011-1h2a1 1 0 011 1v3h5z" />
+              </svg>
+              Eliminar
+            </button>
+          </form>
+        </div>
+>>>>>>> 2b3b2ba2cafe4cfdc1954f67c93441dbc88b566a
       </div>
     `;
 

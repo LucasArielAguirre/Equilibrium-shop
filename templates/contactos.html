@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs - Equilibrium Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- NAVBAR -->
+<header class="sticky top-0 z-50 bg-white shadow">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="font-bold text-2xl">Equilibrium Shop</div>
+      <ul class="hidden md:flex space-x-8">
+        <li><a href="/home" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Inicio</a></li>
+        <li><a href="/productos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Productos</a></li>
+        <li><a href="/contactos" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Contacto</a></li>
+        <li><a href="/sobreNosotros" class="px-4 py-2 bg-nude text-black rounded-full font-semibold hover:bg-gray-200 hover:text-gray-900">Sobre Nosotros</a></li>        
+      </ul>
+      <div class="flex space-x-4">
+        <a class="p-2 hover:bg-gray-200 rounded-full transition" id="userButton"><i data-feather="user"></i></a>
+             <div id="userMenu" class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 hidden transform origin-top-right transition-all duration-200 scale-95 opacity-0">
+    <a href="/perfil" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition">
+      <i data-feather="user" class="inline w-4 h-4 mr-2"></i> Ver perfil
+    </a>
+    <div class="border-t border-gray-100 my-1"></div>
+    <a href="/cerrar_sesion" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-red-600 transition">
+      <i data-feather="log-out" class="inline w-4 h-4 mr-2"></i> Cerrar sesión
+    </a>
+  </div>
+      </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="bg-gradient-to-r from-indigo-800 to-purple-800 text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Preguntas Frecuentes</h1>
+      <p class="text-xl mb-8 opacity-90">Encuentra respuestas a las dudas más comunes sobre Equilibrium Shop</p>
+      <div class="relative max-w-lg mx-auto">
+        <input type="text" id="searchFAQ" placeholder="Buscar en preguntas frecuentes..." class="w-full px-6 py-3 rounded-full text-gray-800 pl-12 focus:outline-none focus:ring-4 focus:ring-white focus:ring-opacity-30">
+        <i data-feather="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button class="category-filter active px-6 py-3 rounded-full font-semibold transition" data-category="all">Todas</button>
+        <button class="category-filter px-6 py-3 rounded-full font-semibold transition" data-category="plataforma">Plataforma</button>
+        <button class="category-filter px-6 py-3 rounded-full font-semibold transition" data-category="envios">Envíos</button>
+        <button class="category-filter px-6 py-3 rounded-full font-semibold transition" data-category="devoluciones">Devoluciones</button>
+        <button class="category-filter px-6 py-3 rounded-full font-semibold transition" data-category="pagos">Pagos</button>
+        <button class="category-filter px-6 py-3 rounded-full font-semibold transition" data-category="tiendas">Tiendas</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <div class="faq-item mb-6" data-category="plataforma">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Cómo funciona Equilibrium Shop?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Equilibrium Shop es una plataforma que conecta compradores con tiendas de ropa locales. Funcionamos de la siguiente manera:</p>
+            <ul class="space-y-2 ml-4">
+              <li>• Publicamos los productos de las tiendas locales en nuestra plataforma</li>
+              <li>• Los compradores pueden ver todos los productos en un solo lugar</li>
+              <li>• Facilitamos la conexión entre compradores y vendedores</li>
+              <li>• Damos mayor visibilidad a las tiendas locales de tu zona</li>
+            </ul>
+            <p class="mt-4">Nuestro objetivo es apoyar el comercio local y hacer más fácil encontrar productos únicos cerca de ti.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="plataforma">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Puedo visitar las tiendas físicamente?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">¡Por supuesto! Una de las ventajas de nuestra plataforma es que todas las tiendas son locales y físicas.</p>
+            <ul class="space-y-2 ml-4 mb-4">
+              <li>• En cada producto podés ver la información de la tienda</li>
+              <li>• Encontrarás direcciones, horarios y datos de contacto</li>
+              <li>• Podés visitar la tienda para ver los productos en persona</li>
+              <li>• Muchas tiendas ofrecen la opción de "reservar y retirar"</li>
+            </ul>
+            <p>Apoyamos tanto las compras online como la experiencia tradicional de ir a la tienda.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envíos -->
+      <div class="faq-item mb-6" data-category="envios">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Cuáles son los tiempos de entrega?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Los tiempos de entrega varían según cada tienda, pero generalmente son:</p>
+            <ul class="space-y-2 ml-4">
+              <li><strong>Retiro en tienda:</strong> Inmediato (coordinando horarios)</li>
+              <li><strong>Envío local:</strong> 1-3 días hábiles</li>
+              <li><strong>Envío nacional:</strong> 3-7 días hábiles</li>
+            </ul>
+            <p class="mt-4">Cada tienda maneja sus propios tiempos y métodos de envío. Podés ver esta información en la página de cada producto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="envios">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Cómo se calculan los costos de envío?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Los costos de envío dependen de cada tienda individual:</p>
+            <ul class="space-y-2 ml-4 mb-4">
+              <li>• Cada tienda establece sus propias políticas de envío</li>
+              <li>• Muchas ofrecen envío gratis en compras superiores a cierto monto</li>
+              <li>• Los costos se calculan según la distancia y el método elegido</li>
+              <li>• Siempre podés optar por retirar en la tienda sin costo adicional</li>
+            </ul>
+            <p>El costo exacto se muestra antes de confirmar tu compra.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="devoluciones">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Puedo devolver un producto si no me queda bien?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Las políticas de devolución las maneja cada tienda individualmente. En general:</p>
+            <ul class="space-y-2 ml-4 mb-4">
+              <li>• La mayoría de las tiendas acepta cambios por talle</li>
+              <li>• Los plazos varían entre 15-30 días según la tienda</li>
+              <li>• Podés devolver directamente en la tienda física</li>
+              <li>• También coordinamos devoluciones a través de la plataforma</li>
+            </ul>
+            <p>Siempre podés contactar directamente a la tienda o a nosotros para gestionar una devolución.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="devoluciones">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Cómo inicio una devolución?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Tenés varias opciones para iniciar una devolución:</p>
+            <ol class="space-y-2 ml-4 mb-4">
+              <li>1. <strong>Directamente en la tienda:</strong> Llevá el producto con tu comprobante</li>
+              <li>2. <strong>A través nuestra:</strong> Contactanos y coordinamos con la tienda</li>
+              <li>3. <strong>En tu cuenta:</strong> Usá la sección "Mis pedidos" para gestionar devoluciones</li>
+            </ol>
+            <p>Te ayudamos a mediar entre vos y la tienda para que el proceso sea lo más sencillo posible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="pagos">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Cómo funciona el proceso de pago?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">El proceso de pago funciona de manera integrada:</p>
+            <ul class="space-y-2 ml-4 mb-4">
+              <li>• Realizás el pago a través de nuestra plataforma segura</li>
+              <li>• Nosotros procesamos el pago y confirmamos la compra</li>
+              <li>• La tienda recibe la orden y prepara tu pedido</li>
+              <li>• Transferimos el pago a la tienda una vez confirmado el envío</li>
+            </ul>
+            <p>Esto te da seguridad como comprador y garantiza que la tienda cumpla con la entrega.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="pagos">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Qué métodos de pago aceptan?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Aceptamos múltiples formas de pago a través de nuestra plataforma:</p>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold mb-2">Pagos online:</h4>
+                <ul class="space-y-1 ml-4">
+                  <li>• Tarjetas de crédito y débito</li>
+                  <li>• Mercado Pago</li>
+                  <li>• Transferencia bancaria</li>
+                  <li>• Billeteras digitales</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-2">En tienda física:</h4>
+                <ul class="space-y-1 ml-4">
+                  <li>• Efectivo</li>
+                  <li>• Tarjetas</li>
+                  <li>• Códigos QR</li>
+                  <li>• Según métodos de cada tienda</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="tiendas">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Cómo seleccionan las tiendas que aparecen en la plataforma?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">Trabajamos con tiendas locales que cumplen con nuestros estándares de calidad:</p>
+            <ul class="space-y-2 ml-4 mb-4">
+              <li>• Tiendas físicas establecidas con buena reputación</li>
+              <li>• Productos de calidad y precios justos</li>
+              <li>• Compromiso con un buen servicio al cliente</li>
+              <li>• Políticas claras de cambios y devoluciones</li>
+            </ul>
+            <p>Nuestro equipo visita y evalúa cada tienda antes de incorporarla a la plataforma.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item mb-6" data-category="tiendas">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <button class="faq-question w-full px-8 py-6 text-left font-semibold text-lg hover:bg-gray-50 transition flex justify-between items-center focus:outline-none">
+            <span>¿Puedo contactar directamente a las tiendas?</span>
+            <i data-feather="chevron-down" class="transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-answer hidden px-8 pb-6 text-gray-600 leading-relaxed">
+            <p class="mb-4">¡Por supuesto! Fomentamos el contacto directo:</p>
+            <ul class="space-y-2 ml-4 mb-4">
+              <li>• En cada producto encontrás los datos de contacto de la tienda</li>
+              <li>• Podés llamarlos para consultas sobre stock, talles, etc.</li>
+              <li>• También podés visitarlos en su ubicación física</li>
+              <li>• WhatsApp, teléfono y dirección están siempre disponibles</li>
+            </ul>
+            <p>Si tenés algún problema, también podés contactarnos y mediamos la comunicación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-r from-indigo-800 to-purple-800 text-white py-16">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h2 class="text-3xl font-bold mb-6">¿No encontraste lo que buscabas?</h2>
+      <p class="text-xl mb-8 opacity-90">Nuestro equipo está aquí para ayudarte</p>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <i data-feather="message-circle" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-semibold mb-2">WhatsApp</h3>
+          <p class="opacity-90">+54 9 260 4810080
+          <p class="text-sm opacity-75">Lun - Vie: 9:00 - 18:00</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <i data-feather="mail" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Email</h3>
+          <p class="opacity-90">infoequilibriumshop@gmail.com</p>
+          <p class="text-sm opacity-75">Respuesta en 24hs</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <i data-feather="clock" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Horarios</h3>
+          <p class="opacity-90">Lun - Vie: 9:00 - 18:00</p>
+          <p class="text-sm opacity-75">Sáb: 10:00 - 16:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold mb-4">¿Tenés alguna pregunta específica?</h2>
+        <p class="text-gray-600 text-lg">Envianos tu consulta y te responderemos lo antes posible</p>
+      </div>
+
+      <div class="bg-gray-50 rounded-2xl p-8 shadow-lg">
+        <form id="commentForm" class="space-y-6" action="agregarComentario" method="POST">
+         
+          <div>
+            <label for="asunto" class="block text-sm font-semibold text-gray-700 mb-2">Asunto *</label>
+            <input type="text" id="asunto" name="asunto" required 
+                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                   placeholder="Breve descripción de tu consulta">
+          </div>
+
+          <div>
+            <label for="comentario" class="block text-sm font-semibold text-gray-700 mb-2">Mensaje *</label>
+            <textarea id="comentario" name="comentario" rows="6" required maxlength="500"
+                      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none"
+                      placeholder="Describí tu consulta con el mayor detalle posible..."></textarea>
+            <div class="text-right text-sm text-gray-500 mt-1">
+              <span id="charCount">0</span>/500 caracteres
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-3">
+            <input type="checkbox" id="privacidad" name="privacidad" required 
+                   class="mt-1 h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+            <label for="privacidad" class="text-sm text-gray-600">
+              Acepto la <a href="/politica-privacidad" class="text-indigo-600 hover:text-indigo-800 underline">política de privacidad</a> 
+              y autorizo el tratamiento de mis datos personales para responder mi consulta.
+            </label>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="submit" 
+                    class="px-8 py-4 bg-gradient-to-r from-indigo-800 to-purple-800 text-white font-semibold rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition transform disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="flex items-center space-x-2">
+                <i data-feather="send" class="w-5 h-5"></i>
+                <span>Enviar consulta</span>
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 border border-green-400 rounded-lg">
+          <div class="flex items-center space-x-2">
+            <i data-feather="check-circle" class="w-5 h-5 text-green-600"></i>
+            <span class="text-green-800 font-medium">¡Consulta enviada con éxito!</span>
+          </div>
+          <p class="text-green-700 mt-2">Te responderemos a tu email dentro de las próximas 24 horas.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="w-12 h-12 mx-auto mb-4 bg-indigo-100 rounded-full flex items-center justify-center">
+            <i data-feather="clock" class="w-6 h-6 text-indigo-600"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Respuesta rápida</h3>
+          <p class="text-gray-600 text-sm">Respondemos todas las consultas dentro de las 24 horas</p>
+        </div>
+        <div>
+          <div class="w-12 h-12 mx-auto mb-4 bg-indigo-100 rounded-full flex items-center justify-center">
+            <i data-feather="users" class="w-6 h-6 text-indigo-600"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Equipo especializado</h3>
+          <p class="text-gray-600 text-sm">Nuestro equipo conoce todas las tiendas y productos</p>
+        </div>
+        <div>
+          <div class="w-12 h-12 mx-auto mb-4 bg-indigo-100 rounded-full flex items-center justify-center">
+            <i data-feather="shield" class="w-6 h-6 text-indigo-600"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Datos protegidos</h3>
+          <p class="text-gray-600 text-sm">Tu información está segura y no será compartida</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-bold mb-3">Equilibrium Shop</h3>
+        <p class="text-gray-400">Moda para todos, con estilo y comodidad.</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3">Enlaces</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="/politicas" class="hover:text-white">Políticas de devolución</a></li>
+          <li><a href="/contacto" class="hover:text-white">Contacto</a></li>
+          <li><a href="/nosotros" class="hover:text-white">Sobre nosotros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3">Síguenos</h3>
+        <div class="flex space-x-4 text-2xl">
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">🐦</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 mt-6">&copy; 2025 Equilibrium Shop - Todos los derechos reservados</p>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/static/js/contactos.js"></script>
+<script src="/static/js/homeUser.js"></script>
+</body>
+</html>
