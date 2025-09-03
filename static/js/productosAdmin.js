@@ -70,14 +70,14 @@ function renderProducts() {
         </span>
         
         <div class="flex justify-between items-center mt-4 w-full">
-          <a href='/editarProducto/${product.id}' class='px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition flex items-center'>
+          <a href='/editarProducto/${product.id}' class='px-4 py-2 bg-zinc-500 text-white rounded hover:bg-zinc-600 transition flex items-center'>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
             Editar
           </a>
           <form method="GET" action="/borrarProducto/${product.id}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
-            <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition flex items-center">
+            <button type="submit" class="px-4 py-2 bg-zinc-800 text-white rounded hover:bg-zinc-900 transition flex items-center cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m5-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3H6V4a1 1 0 011-1h2a1 1 0 011 1v3h5z" />
               </svg>

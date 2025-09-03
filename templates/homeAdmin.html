@@ -100,7 +100,27 @@
             </div>
         </main>
     </div>
-
+<section class="bg-white py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-zinc-800">Comentarios y Consultas</h2>
+            <span class="bg-zinc-100 text-zinc-800 px-4 py-2 rounded-full text-sm font-medium shadow-sm" id="comentarios-count">
+                Cargando...
+            </span>
+        </div>
+        
+        <div class="bg-zinc-50 rounded-xl shadow-md overflow-hidden">
+            <div class="p-1">
+                <div id="comentarios" class="divide-y divide-zinc-200">
+                    <!-- Aquí se cargarán los comentarios dinámicamente -->
+                    <div class="flex justify-center items-center py-12">
+                        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-zinc-800"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
     <footer class="bg-black text-white py-10 w-full mt-auto flex">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
@@ -128,6 +148,7 @@
 
     <script src="/static/js/productosAdmin.js"></script>
     <script src="../static/js/homeUser.js"></script>
+    <script src="/static/js/adminComentarios.js"></script>
  
 
 </body>
